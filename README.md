@@ -3,7 +3,7 @@
 **ESLint for your MCP configs: a fast, offline check for risky MCP server settings, run with one `npx` command.**
 
 ```sh
-npx audit-mcp
+npx @pridev07/audit-mcp
 ```
 
 MCP servers can reach your code, credentials and CI/CD, yet many are installed without a second look: unpinned `npx` packages, tokens pasted into JSON, plain-`http://` URLs. `audit-mcp` finds your MCP config files, checks every server entry against a small set of rules, and tells you what is risky and how to fix it.
@@ -38,6 +38,8 @@ Static analysis only: this cannot tell you whether a server is malicious.
 ```
 
 ## Usage
+
+You can also install it globally (`npm install -g @pridev07/audit-mcp`) and run it as `audit-mcp`; the examples below use that short form.
 
 ```sh
 audit-mcp                    # auto-discover configs on this machine and in the current directory
@@ -91,10 +93,10 @@ The score is `100 − 15 per high − 5 per medium − 2 per low`, never below 0
 Fail the build when a config contains a high-severity problem:
 
 ```yaml
-- run: npx audit-mcp --fail-on high
+- run: npx @pridev07/audit-mcp --fail-on high
 ```
 
-Pin the version of `audit-mcp` itself (`npx audit-mcp@0.1.0 ...`) for the same reason it flags unpinned servers.
+Pin the version of `audit-mcp` itself (`npx @pridev07/audit-mcp@0.1.0 ...`) for the same reason it flags unpinned servers.
 
 Upload results to GitHub code scanning (findings are attached to the line of each server in the file):
 
@@ -107,13 +109,13 @@ jobs:
       security-events: write
     steps:
       - uses: actions/checkout@v4
-      - run: npx audit-mcp --sarif > audit-mcp.sarif
+      - run: npx @pridev07/audit-mcp --sarif > audit-mcp.sarif
       - uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: audit-mcp.sarif
 ```
 
-Without `--fail-on`, `--sarif` exits `0` unless a file cannot be parsed (`2`), so the upload step still runs when there are findings. Add a separate `npx audit-mcp --fail-on high` step if you also want the build to fail.
+Without `--fail-on`, `--sarif` exits `0` unless a file cannot be parsed (`2`), so the upload step still runs when there are findings. Add a separate `npx @pridev07/audit-mcp --fail-on high` step if you also want the build to fail.
 
 ## Limitations
 

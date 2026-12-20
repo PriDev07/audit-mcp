@@ -1,5 +1,5 @@
 {
-  "name": "audit-mcp",
+  "name": "@pridev07/audit-mcp",
   "version": "0.1.0",
   "description": "Fast, zero-config, offline security audit for MCP (Model Context Protocol) configuration files.",
   "type": "module",

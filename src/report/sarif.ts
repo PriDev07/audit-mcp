@@ -61,7 +61,7 @@ export function renderSarif(
           driver: {
             name: 'audit-mcp',
             version: opts.version,
-            informationUri: 'https://www.npmjs.com/package/audit-mcp',
+            informationUri: 'https://www.npmjs.com/package/@pridev07/audit-mcp',
             rules: rules
               .filter((r) => r.severity !== 'info')
               .map((r) => ({
