@@ -134,7 +134,7 @@ Without `--fail-on`, `--sarif` exits `0` unless a file cannot be parsed (`2`), s
 Issues and pull requests are welcome. Please keep the project small and focused: each finding must be explainable in one sentence, and the tool must stay offline.
 
 ```sh
-git clone https://github.com/YOUR_GITHUB_USER/audit-mcp.git
+git clone https://github.com/PriDev07/audit-mcp.git
 cd audit-mcp
 npm ci
 npm test            # vitest

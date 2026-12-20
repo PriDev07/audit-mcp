@@ -34,12 +34,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/YOUR_GITHUB_USER/audit-mcp.git"
+    "url": "git+https://github.com/PriDev07/audit-mcp.git"
   },
   "bugs": {
-    "url": "https://github.com/YOUR_GITHUB_USER/audit-mcp/issues"
+    "url": "https://github.com/PriDev07/audit-mcp/issues"
   },
-  "homepage": "https://github.com/YOUR_GITHUB_USER/audit-mcp#readme",
+  "homepage": "https://github.com/PriDev07/audit-mcp#readme",
   "publishConfig": {
     "access": "public"
   },
