@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "loose": { "command": "npx", "args": ["some-mcp-server"] }
+  }
+}

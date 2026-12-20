@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "refs-only": {
+      "command": "node",
+      "args": ["server.js"],
+      "env": {
+        "API_TOKEN": "${API_TOKEN}",
+        "SERVICE_KEY": "$SERVICE_KEY",
+        "DB_SECRET": "${input:db-secret}",
+        "WIN_TOKEN": "%WIN_TOKEN%",
+        "MIXED": "Bearer ${MIXED_TOKEN}"
+      }
+    },
+    "literal": {
+      "command": "node",
+      "args": ["server.js"],
+      "env": {
+        "API_TOKEN": "s3cr3t-value-that-is-literal",
+        "OPENAI_KEY": "sk-proj-abcdefghijklmnopqrstuvwx"
+      }
+    }
+  }
+}

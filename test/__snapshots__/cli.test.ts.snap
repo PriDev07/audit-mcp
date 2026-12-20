@@ -1,0 +1,74 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`snapshots > --help 1`] = `
+"audit-mcp - audit MCP configuration files for security risks
+
+Usage:
+  audit-mcp [path...] [options]
+
+With no path, audit-mcp looks for Claude Desktop, Claude Code, Cursor and VS Code
+MCP configs on this machine and in the current directory. A path can be a config
+file or a project directory. Nothing is executed and no network calls are made.
+
+Options:
+  --json               Print a JSON report
+  --sarif              Print a SARIF 2.1.0 report (for GitHub code scanning)
+  --fail-on <level>    Exit 1 if any finding is at or above low, medium or high
+  --no-color           Disable colored output
+  -h, --help           Show this help
+  -v, --version        Show the version
+
+Exit codes:
+  0  no findings at or above --fail-on (always 0 without --fail-on)
+  1  findings at or above --fail-on
+  2  usage error, or a config file could not be read or parsed
+"
+`;
+
+exports[`snapshots > text report for a bad config 1`] = `
+"audit-mcp X.Y.Z
+
+bad/everything.json (Explicit path)
+  github line 3
+    HIGH   MCP001  env.GITHUB_PERSONAL_ACCESS_TOKEN holds a hardcoded GitHub token (ghp_****).
+                   fix: Reference an environment variable (e.g. "\${NAME}") or load it from a secret manager instead of storing the literal in this file.
+    MEDIUM MCP004  npx runs "@modelcontextprotocol/server-github" with no version, so a compromised later release would be executed on your machine at the next start.
+                   fix: Pin an exact version, e.g. "@modelcontextprotocol/server-github@1.2.3", and update it deliberately.
+    MEDIUM MCP005  npx -y installs and runs a missing package without asking you first.
+                   fix: Install the pinned package once yourself, then drop -y so an unexpected download needs your approval.
+  files line 8
+    MEDIUM MCP007  Filesystem access includes "/", so the agent can read or change almost everything you own, including SSH keys and credentials.
+                   fix: Point it at the specific project folder(s) it needs.
+  installer line 12
+    HIGH   MCP006  The command pipes downloaded content into an interpreter, so whatever the remote host serves is executed.
+                   fix: Download the script, verify its checksum or signature, then run a pinned local copy, or install the tool and call it directly.
+  fetch-remote line 16
+    HIGH   MCP002  Remote URL http://api.example.com uses plain http://, so traffic and credentials can be read or altered in transit.
+                   fix: Use an https:// URL.
+    MEDIUM MCP003  Remote server has no auth header or token configured, so anyone who reaches it can call its tools.
+                   fix: Add an Authorization header (e.g. "Bearer \${TOKEN}") or use a server that supports OAuth. Ignore this if the server authenticates by other means, such as a network allowlist.
+  memry line 19
+    MEDIUM MCP004  uvx runs "mcp-server-memry" with no version, so a compromised later release would be executed on your machine at the next start.
+                   fix: Pin an exact version, e.g. "mcp-server-memry==1.2.3", and update it deliberately.
+    LOW    MCP008  "mcp-server-memry" is one character away from the well-known "mcp-server-memory"; typosquats imitate popular names to get installed by mistake.
+                   fix: Check the spelling and the publisher. If you meant "mcp-server-memory", use that exact name.
+
+info: 6 server(s) found: 4 stdio (run locally as a process), 2 remote (reached over the network).
+Summary: 3 high, 5 medium, 1 low (9 findings in 1 of 1 config file)
+Score: 28/100 (100 minus 15 per high, 5 per medium, 2 per low)
+Static analysis only: this cannot tell you whether a server is malicious.
+"
+`;
+
+exports[`snapshots > text report for a clean config 1`] = `
+"audit-mcp X.Y.Z
+
+good/clean.json (Explicit path)
+  no findings
+
+info: 3 server(s) found: 2 stdio (run locally as a process), 1 remote (reached over the network).
+Summary: no findings in 1 config file
+Score: 100/100 (100 minus 15 per high, 5 per medium, 2 per low)
+Static analysis only: this cannot tell you whether a server is malicious.
+"
+`;

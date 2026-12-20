@@ -1,0 +1,15 @@
+// VS Code allows comments in mcp.json
+{
+  "servers": {
+    /* pinned and authenticated */
+    "memory": {
+      "command": "npx",
+      "args": ["@modelcontextprotocol/server-memory@2025.1.14"]
+    },
+    "api": {
+      "type": "http",
+      "url": "https://api.example.com/mcp",
+      "headers": { "Authorization": "Bearer ${input:api-token}" }
+    }
+  }
+}

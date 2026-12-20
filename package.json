@@ -1,0 +1,57 @@
+{
+  "name": "audit-mcp",
+  "version": "0.1.0",
+  "description": "Fast, zero-config, offline security audit for MCP (Model Context Protocol) configuration files.",
+  "type": "module",
+  "bin": {
+    "audit-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "security",
+    "audit",
+    "cli",
+    "ai-agents",
+    "claude",
+    "cursor"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_GITHUB_USER/audit-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR_GITHUB_USER/audit-mcp/issues"
+  },
+  "homepage": "https://github.com/YOUR_GITHUB_USER/audit-mcp#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^20.0.0",
+    "@types/sarif": "^2.1.7",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.2.7"
+  }
+}
