@@ -1,14 +1,16 @@
 name: Publish
 
 # Publishes to npm with provenance when you create a GitHub release.
-# Provenance can only be generated from a CI run like this one, not from your laptop.
+# Authentication uses npm "trusted publishing" (OIDC): no npm token is stored anywhere.
+# One-time setup on npmjs.com: package Settings > Trusted Publisher > GitHub Actions,
+# with this repository and the workflow file name "publish.yml".
 on:
   release:
     types: [published]
 
 permissions:
   contents: read
-  id-token: write # lets npm record where and how the package was built
+  id-token: write # lets GitHub prove to npm which repo and workflow is publishing
 
 jobs:
   publish:
@@ -20,11 +22,11 @@ jobs:
           node-version: 22
           registry-url: https://registry.npmjs.org
           cache: npm
+      - name: Use npm 11 (trusted publishing needs npm 11.5.1 or newer)
+        run: npm install -g npm@11
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
